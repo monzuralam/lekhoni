@@ -28,7 +28,7 @@ lekhoni/
 ├── assets/css/style.css       তৈরি হওয়া ফাইল
 ├── assets/js/main.js          সব ইন্টারঅ্যাকশন (৩০টি ফিচার, প্রতিটি আলাদা init ফাংশনে)
 ├── assets/img/                SVG প্লেসহোল্ডার
-└── *.html                     ২৭টি পাতা
+└── *.html                     ২৮টি পাতা
 ```
 
 ## পাতা থেকে Next.js রুট
@@ -39,6 +39,7 @@ lekhoni/
 | `home-shop.html` | `app/page.js` অথবা `app/shop/page.js` (নিচের টীকা দেখুন) |
 | `home-ecommerce.html` | `app/page.js` (পেজ টেমপ্লেট "Home – E-commerce") |
 | `home-cosmetics.html` | `app/page.js` (পেজ টেমপ্লেট "Home – Cosmetics") |
+| `home-undergarments.html` | `app/page.js` (পেজ টেমপ্লেট "Home – Undergarments") |
 | `blog.html` | `app/blog/page.js` |
 | `single.html` | `app/blog/[slug]/page.js` |
 | `category.html` | `app/blog/category/[slug]/page.js` (ট্যাগের জন্য `app/blog/tag/[slug]/page.js`, একই কম্পোনেন্ট) |
@@ -68,7 +69,9 @@ lekhoni/
 - `home-ecommerce.html`: বহু ক্যাটাগরির মার্কেটপ্লেস হোম। ডিপার্টমেন্ট মেনুসহ হিরো, সার্ভিস স্ট্রিপ, ডিপার্টমেন্ট গ্রিড, আজকের ডিল (কাউন্টডাউন ও স্টক বার), ট্যাবে জনপ্রিয় পণ্য, চওড়া কুপন ব্যানার, ক্যাটাগরি সারি (ব্যানার + ক্যারোসেল), তিনটি প্রোমো, ছোট পণ্য-তালিকা, ব্র্যান্ড গ্রিড ও নিউজলেটার। প্রিসেট `ecommerce`।
 - `home-cosmetics.html`: বিউটি শপের হোম। আর্চ-আকৃতির ছবিসহ হিরো, প্রতিশ্রুতি স্ট্রিপ, গোল ক্যাটাগরি, ত্বকের সমস্যা অনুযায়ী ফিল্টার (`data-filter-list`), শেড সোয়াচসহ বেস্টসেলার, সকাল/রাতের রুটিন বিল্ডার (ট্যাব + বান্ডেল দাম), উপাদান পরিচিতি, উপহার অফার, যাচাইকৃত রিভিউ, ক্রেতাদের ছবি, বিউটি টিপস ও বিউটি ক্লাব। প্রিসেট `cosmetics`।
 
-শেষ দুটি পাতার প্রতিটি সেকশনের শুরুতে `COMPONENT` মন্তব্যে লেখা আছে কোন ডেটা WordPress-এর কোন ফিল্ড (ACF) বা WooGraphQL কোয়েরি থেকে আসবে।
+- `home-undergarments.html`: নারী, পুরুষ ও শিশুদের আন্ডারগার্মেন্টস শপ। দুই বোতামের হিরো (নারী / পুরুষ), প্রতিশ্রুতি (গোপন প্যাকেজিং, সাইজ এক্সচেঞ্জ), কার জন্য কিনছেন (তিনটি টাইল), গোল ক্যাটাগরি, সাইজ ফাইন্ডার (`form[data-size-finder]`: ব্রা আন্ডারবাস্ট ও বাস্ট থেকে, প্যান্টি/ব্রিফ/বক্সার কোমর থেকে, ইঞ্চিতে), রং ও সাইজসহ বেস্টসেলার, মাল্টিপ্যাক অফার, নারী/পুরুষ/শিশু ট্যাবে কালেকশন, কাপড়ের গাইড, গোপন ডেলিভারির ব্যানার, ফিটসহ রিভিউ, প্রশ্নোত্তর (`<details>`) ও নিউজলেটার। প্রিসেট `innerwear`।
+
+শেষ তিনটি পাতার প্রতিটি সেকশনের শুরুতে `COMPONENT` মন্তব্যে লেখা আছে কোন ডেটা WordPress-এর কোন ফিল্ড (ACF) বা WooGraphQL কোয়েরি থেকে আসবে।
 
 এর মধ্যে একটিই `app/page.js` হবে। অন্যটি `/shop`-এ শপের ল্যান্ডিং পাতা হিসেবে থাকতে পারে, তখন `shop.html` চলে যাবে `/shop/all`-এ।
 
@@ -135,7 +138,7 @@ lekhoni/
 
 - সব রঙ `@theme` টোকেনে (`bg-accent`, `text-ink-2`, `border-line` ইত্যাদি)। ডার্ক মোডে `[data-theme="dark"]` শুধু টোকেনের মান বদলায়, তাই কম্পোনেন্টে `dark:` রঙের ক্লাস লাগে না।
 - অ্যাকসেন্ট রঙ বদলাতে `<html>`-এ `--color-accent` সেট করলেই হয় (অ্যাকসেন্ট পিকার সেটাই করে)।
-- **স্টাইল প্রিসেট:** `<html data-preset="ecommerce">` বা `data-preset="cosmetics"` দিলে পুরো সাইটের টোকেন বদলায় (রং, কার্ডের কোণ, শিরোনামের ফন্ট), লাইট ও ডার্ক দুই মোডেই। `ecommerce`: কমলা অ্যাকসেন্ট, ঠান্ডা ধূসর পটভূমি, শিরোনামে Hind Siliguri। `cosmetics`: বেরি অ্যাকসেন্ট, হালকা গোলাপি পটভূমি, বেশি গোল কার্ড, শিরোনামে Tiro Bangla (এই পাতায় ফন্ট লিংকে যোগ করা আছে)। প্রিসেট ছাড়া আগের ডিজাইনই থাকে। মান `src/input.css`-এ।
+- **স্টাইল প্রিসেট:** `<html data-preset="ecommerce">` বা `data-preset="cosmetics"` বা `data-preset="innerwear"` দিলে পুরো সাইটের টোকেন বদলায় (রং, কার্ডের কোণ, শিরোনামের ফন্ট), লাইট ও ডার্ক দুই মোডেই। `ecommerce`: কমলা অ্যাকসেন্ট, ঠান্ডা ধূসর পটভূমি, শিরোনামে Hind Siliguri। `cosmetics`: বেরি অ্যাকসেন্ট, হালকা গোলাপি পটভূমি, বেশি গোল কার্ড, শিরোনামে Tiro Bangla (এই পাতায় ফন্ট লিংকে যোগ করা আছে)। `innerwear`: ইন্ডিগো অ্যাকসেন্ট, হালকা ল্যাভেন্ডার-ধূসর পটভূমি, শিরোনামে Hind Siliguri। প্রিসেট ছাড়া আগের ডিজাইনই থাকে। মান `src/input.css`-এ।
 - `nav:` ও `max-nav:` ভ্যারিয়েন্ট (৯০০ পিক্সেল) ডেস্কটপ ও মোবাইল মেনু আলাদা করে।
 - কাস্টম ইউটিলিটি তিনটি: `icon`, `sk` (স্কেলিটন), `scrollbar-none`।
 - WordPress-এর কনটেন্ট `<div class="entry-content prose">`-এর ভেতরে বসান। ব্লকের ক্লাসগুলোর (`wp-block-gallery`, `wp-block-table`, `wp-block-button__link` ইত্যাদি) স্টাইল `input.css`-এ আছে।
@@ -157,6 +160,7 @@ lekhoni/
 | পণ্য | `data-product-*`, `data-qty`, `data-product-gallery`, `data-variants`, `data-quick-view`, `data-wishlist-toggle`, `data-track-view` |
 | ট্যাব | `data-tabs`, `data-tabs-param`, `data-tab`, `data-tab-link` |
 | ক্যারোসেল | `data-carousel`, `data-carousel-track`, `data-carousel-prev/next/dots/toggle`, `data-autoplay`, `data-loop` |
+| সাইজ ফাইন্ডার | `form[data-size-finder]`, `data-size-fields`, `data-size-result` |
 | অন্যান্য | `data-countdown`, `data-stock-sold`, `data-dismissible`, `data-recently-viewed`, `data-toast`, `data-password-toggle`, `data-password-strength` |
 
 টোস্ট দেখাতে: `window.LekhoniToast.show('বার্তা', 'success')` (ধরন: `success`, `error`, `info`)।

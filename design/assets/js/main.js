@@ -3168,6 +3168,73 @@
     })
   }
 
+  // Size finder (home-undergarments.html): <form data-size-finder> with a
+  // "kind" radio (bra | bottom), [data-size-fields="<kind>"] groups and a
+  // [data-size-result] line. Inches. Bra: band = underbust rounded up to an
+  // even number; cup = bust − band (1 = A … 5 = DD). Bottoms: waist ranges.
+  // Next.js: a 'use client' <SizeFinder> with the same formulas.
+  function initSizeFinder () {
+    var CUPS = ['AA', 'A', 'B', 'C', 'D', 'DD', 'E', 'F']
+    var BOTTOMS = [
+      [27, 'XS'],
+      [30, 'S'],
+      [33, 'M'],
+      [36, 'L'],
+      [39, 'XL'],
+      [42, 'XXL'],
+      [46, '3XL']
+    ]
+    $$('form[data-size-finder]').forEach(function (form) {
+      var result = $('[data-size-result]', form)
+      var groups = $$('[data-size-fields]', form)
+
+      function kind () {
+        var checked = $('input[name="kind"]:checked', form)
+        return checked ? checked.value : 'bra'
+      }
+      function value (name) {
+        var input = form.elements[name]
+        var number = input ? parseFloat(input.value) : NaN
+        return isFinite(number) && number > 0 ? number : null
+      }
+      function show (html) {
+        result.innerHTML = html
+      }
+
+      form.addEventListener('change', function (event) {
+        if (event.target.name !== 'kind') return
+        groups.forEach(function (group) {
+          group.hidden = group.getAttribute('data-size-fields') !== kind()
+        })
+        show('মাপ লিখে "সাইজ দেখুন" চাপুন।')
+      })
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault()
+        if (kind() === 'bra') {
+          var under = value('underbust')
+          var bust = value('bust')
+          if (!under || !bust) return show('দুটি মাপই ইঞ্চিতে লিখুন।')
+          if (bust <= under) return show('বাস্টের মাপ আন্ডারবাস্টের চেয়ে বেশি হওয়ার কথা। আবার মেপে দেখুন।')
+          var band = Math.ceil(under)
+          if (band % 2) band += 1
+          var cup = CUPS[Math.max(0, Math.min(CUPS.length - 1, Math.round(bust - band)))]
+          return show('আপনার সাইজ: <strong class="text-lg text-ink">' + bn(band) + cup + '</strong>। মাঝামাঝি হলে একটি বড় ব্যান্ড বেছে নিন।')
+        }
+        var waist = value('waist')
+        if (!waist) return show('কোমরের মাপ ইঞ্চিতে লিখুন।')
+        var size = '4XL'
+        for (var i = 0; i < BOTTOMS.length; i++) {
+          if (waist <= BOTTOMS[i][0]) {
+            size = BOTTOMS[i][1]
+            break
+          }
+        }
+        show('আপনার সাইজ: <strong class="text-lg text-ink">' + size + '</strong> (কোমর ' + bn(waist) + ' ইঞ্চি)।')
+      })
+    })
+  }
+
   /* ======================================================================
      Boot
      ====================================================================== */
@@ -3205,7 +3272,8 @@
       initStockBars,
       initToggleOpen,
       initShopFilters,
-      initLiveFilter
+      initLiveFilter,
+      initSizeFinder
     ].forEach(function (init) {
       try {
         init()

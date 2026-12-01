@@ -183,6 +183,30 @@
     --color-line: #3a2d3f;
   }
 
+  /* Innerwear: calm indigo on soft lavender-grey, clean sans headings */
+  [data-preset="innerwear"] {
+    --color-accent: #4f46e5;
+    --color-page: #f7f7fb;
+    --color-surface: #fff;
+    --color-surface-2: #efeff7;
+    --color-ink: #1e1b3a;
+    --color-ink-2: #4a4766;
+    --color-muted: #7d7a96;
+    --color-line: #e4e3ef;
+    --color-sale: #db2777;
+    --radius-card: 1.25rem;
+    --font-serif: "Hind Siliguri", ui-sans-serif, system-ui, sans-serif;
+  }
+  [data-preset="innerwear"][data-theme="dark"] {
+    --color-page: #12111c;
+    --color-surface: #1a1928;
+    --color-surface-2: #232236;
+    --color-ink: #ecebf6;
+    --color-ink-2: #bcbad2;
+    --color-muted: #8b89a3;
+    --color-line: #2e2c44;
+  }
+
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
